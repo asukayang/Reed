@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDF 阅读</title>
+<link rel="stylesheet" href="./vendor/text_layer_builder.css"><link rel="stylesheet" href="./reader.css"></head>
+<body><main id="viewport" aria-label="PDF 页面"><div id="page"><canvas></canvas><div class="textLayer"></div></div></main>
+<form id="password" hidden><label><span id="password-label">请输入 PDF 密码</span><input type="password" autocomplete="off" required aria-label="PDF 密码"></label><button>打开</button></form>
+<script type="module" src="./engine.js"></script></body></html>

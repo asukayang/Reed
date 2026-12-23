@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "name": "Pure Reader iOS — Liquid Glass Design Tokens",
+    "version": "2.1.0",
+    "philosophy": "Paper Beneath, Glass Above",
+    "targetPlatform": "ios-expo",
+    "minLiquidGlassOS": "iOS 26.0",
+    "baseTokensRef": "../design-tokens.json"
+  },
+  "materials": {
+    "paper": {
+      "label": "素纸",
+      "colorScheme": "light",
+      "glassEffectStyle": "regular",
+      "glassTint": "rgba(255, 253, 249, 0.42)",
+      "glassActivePill": "rgba(255, 255, 255, 0.82)",
+      "specularRim": "rgba(255, 255, 255, 0.85)",
+      "hairlineDivider": "rgba(31, 30, 28, 0.08)",
+      "fallbackBlurIntensity": 65,
+      "fallbackSurface": "rgba(250, 249, 246, 0.86)",
+      "reduceTransparencySurface": "#FFFFFF",
+      "shadowColor": "rgba(31, 30, 28, 0.12)"
+    },
+    "sepia": {
+      "label": "暖羊皮",
+      "colorScheme": "light",
+      "glassEffectStyle": "regular",
+      "glassTint": "rgba(250, 243, 226, 0.48)",
+      "glassActivePill": "rgba(251, 245, 230, 0.84)",
+      "specularRim": "rgba(255, 250, 240, 0.78)",
+      "hairlineDivider": "rgba(43, 36, 28, 0.10)",
+      "fallbackBlurIntensity": 65,
+      "fallbackSurface": "rgba(244, 236, 216, 0.88)",
+      "reduceTransparencySurface": "#FBF5E6",
+      "shadowColor": "rgba(43, 36, 28, 0.14)"
+    },
+    "sage": {
+      "label": "松烟绿",
+      "colorScheme": "light",
+      "glassEffectStyle": "regular",
+      "glassTint": "rgba(238, 246, 240, 0.46)",
+      "glassActivePill": "rgba(241, 246, 242, 0.84)",
+      "specularRim": "rgba(255, 255, 255, 0.76)",
+      "hairlineDivider": "rgba(28, 42, 33, 0.09)",
+      "fallbackBlurIntensity": 65,
+      "fallbackSurface": "rgba(230, 239, 232, 0.88)",
+      "reduceTransparencySurface": "#F1F6F2",
+      "shadowColor": "rgba(28, 42, 33, 0.12)"
+    },
+    "dark": {
+      "label": "墨夜",
+      "colorScheme": "dark",
+      "glassEffectStyle": "regular",
+      "glassTint": "rgba(32, 32, 36, 0.56)",
+      "glassActivePill": "rgba(255, 255, 255, 0.14)",
+      "specularRim": "rgba(255, 255, 255, 0.18)",
+      "hairlineDivider": "rgba(255, 255, 255, 0.09)",
+      "fallbackBlurIntensity": 72,
+      "fallbackSurface": "rgba(27, 27, 31, 0.86)",
+      "reduceTransparencySurface": "#1B1B1F",
+      "shadowColor": "rgba(0, 0, 0, 0.42)"
+    },
+    "comic": {
+      "label": "漫画专属暗玻",
+      "colorScheme": "dark",
+      "glassEffectStyle": "clear",
+      "glassTint": "rgba(22, 22, 26, 0.42)",
+      "glassActivePill": "rgba(228, 226, 221, 0.18)",
+      "specularRim": "rgba(255, 255, 255, 0.22)",
+      "hairlineDivider": "rgba(228, 226, 221, 0.12)",
+      "fallbackBlurIntensity": 55,
+      "fallbackSurface": "rgba(17, 17, 19, 0.80)",
+      "reduceTransparencySurface": "#1B1B1F",
+      "shadowColor": "rgba(0, 0, 0, 0.50)"
+    }
+  },
+  "concentricity": {
+    "borderCurve": "continuous",
+    "formula": "R_inner = max(R_outer - padding, minRadius)",
+    "sheet": { "outerRadius": 36, "padding": 16, "innerGroupRadius": 20, "innerControlRadius": 12 },
+    "card": { "outerRadius": 22, "padding": 14, "innerThumbRadius": 8, "innerButtonRadius": 12 },
+    "contextMenu": { "outerRadius": 24, "padding": 8, "innerRowRadius": 16 },
+    "floatingCapsule": { "outerRadius": 999, "padding": 5, "innerActiveRadius": 999 },
+    "bookCover": { "outerRadius": 8, "badgeInset": 6, "badgeRadius": 5 }
+  },
+  "layout": {
+    "pagePaddingX": 18,
+    "floatingBarMarginX": 16,
+    "floatingBarBottomOffset": 12,
+    "tabBarHeight": 58,
+    "searchOrbSize": 58,
+    "tabToSearchGap": 10,
+    "readerTopButtonSize": 40,
+    "glassContainerMergeSpacing": 8,
+    "minTouchTarget": 44,
+    "listBottomClearance": 110,
+    "clearanceMode": "referenceOnly",
+    "bottomClearanceFormula": "safeAreaBottom + measuredBarHeight + floatingBarBottomOffset + contentGap",
+    "contentGap": 6,
+    "handoffGap": 12,
+    "referenceViewport": { "width": 375, "height": 812 },
+    "sheets": { "appearancePreferredFraction": 0.46, "contentsPreferredFraction": 0.75, "expandForContent": true, "avoidKeyboard": true }
+  },
+  "accessibility": { "reduceTransparency": "opaque", "reduceMotion": "fade", "normalTextContrast": 4.5 },
+  "typography": {
+    "largeTitle": { "size": 28, "weight": "700", "lineHeight": 34 },
+    "inlineTitle": { "size": 17, "weight": "600", "lineHeight": 22 },
+    "sectionLabel": { "size": 12, "weight": "600", "letterSpacing": 0.4 },
+    "cardTitle": { "size": 15, "weight": "600", "lineHeight": 20 },
+    "gridBookTitle": { "size": 12.5, "weight": "600", "lineHeight": 16.5 },
+    "meta": { "size": 11.5, "weight": "400", "lineHeight": 15 },
+    "numericVariant": ["tabular-nums"]
+  },
+  "motion": {
+    "toolbarToggle": { "type": "spring", "damping": 22, "stiffness": 280, "translateY": 8 },
+    "searchMorph": { "type": "spring", "damping": 24, "stiffness": 300 },
+    "sheetPresent": { "type": "spring", "damping": 26, "stiffness": 260 },
+    "contextMenuLift": { "scale": 1.04, "backdropOpacity": 0.42 },
+    "readerAutoHideMs": 3200
+  }
+}

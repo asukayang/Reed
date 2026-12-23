@@ -1,0 +1,16 @@
+.finding { --finder:clamp(260px,30vw,370px); padding-left:var(--finder); box-sizing:border-box }
+.finding .ebook-toolbar,.finding .ebook-micro { left:var(--finder) }
+.finding .ebook-toolbar-bottom,.finding .ebook-toolbar-top { display:none }
+.book-find {position:absolute;inset:0 auto 0 0;z-index:6;width:var(--finder);background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:10px;padding:16px}
+.find-line {display:flex;gap:5px;align-items:center;justify-content:space-between;line-height:1.5}
+.find-line input {min-width:0;width:100%;font-size:14px;padding:9px 10px}
+.find-scroll {overflow:auto;flex:1;min-height:0;scrollbar-width:thin}
+.find-group {border-top:1px solid var(--border);padding:8px 0;overflow-wrap:anywhere}
+.find-group summary {cursor:pointer;font-weight:600;padding:8px 4px}
+.find-group button.find-hit {display:block;text-align:left;width:100%;padding:10px;border:none;border-radius:7px;line-height:1.7;color:var(--text);background:none;overflow-wrap:anywhere;white-space:normal}
+.find-group button.find-hit:hover,.find-group button[aria-current] {background:var(--surface)}
+.find-group button[aria-current] {box-shadow:inset 3px 0 var(--accent)}
+.find-hit mark {background:#ffd979;color:#392006;border-radius:3px}
+.library-find {font-size:14px;max-width:960px;margin:auto}
+.library-find h3 {font-size:16px;margin:14px 0 6px}
+.library-find small {display:block;font-size:12px;color:var(--text-muted)}

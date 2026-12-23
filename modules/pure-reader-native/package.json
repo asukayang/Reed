@@ -1,0 +1,12 @@
+{
+  "name": "pure-reader-native",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Pure Reader mobile hosts: Rust core, platform credential stores, document import and loopback resources.",
+  "main": "index.ts",
+  "types": "index.ts",
+  "peerDependencies": {
+    "expo": "*",
+    "expo-modules-core": "~58.2.1"
+  }
+}

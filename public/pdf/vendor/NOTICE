@@ -1,0 +1,10 @@
+PDF.js 5.5.207
+Copyright Mozilla Foundation and individual contributors.
+https://github.com/mozilla/pdf.js/tree/v5.5.207
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+pdf.mjs, pdf.worker.mjs and text_layer_builder.css were copied unchanged from
+the project's existing validation vendor snapshot. Source maps are omitted.
+The PDF worker and display library carry matching version 5.5.207.
+Adobe CMaps: see cmaps/LICENSE.
+Standard fonts: see standard_fonts/LICENSE_FOXIT and LICENSE_LIBERATION.

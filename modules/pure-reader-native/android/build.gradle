@@ -1,0 +1,29 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+group = 'com.purereader.host'
+version = '1.0'
+
+// Android 14 stock WebView 113 lacks Promise.withResolvers, URL.parse and
+// Uint8Array.toHex. Package the matching upstream PDF.js legacy build on
+// Android, including the worker. Do not change the iOS/desktop assets.
+def readerAssets = tasks.register("stageReaderAssets", Sync) {
+  from('../resources/PureReaderNativeResources.bundle') {
+    exclude 'pdf/vendor/pdf.mjs', 'pdf/vendor/pdf.worker.mjs'
+  }
+  from('src/main/assets/compat') {
+    include 'pdf.mjs', 'pdf.worker.mjs'
+    into 'pdf/vendor'
+  }
+  into layout.buildDirectory.dir("generated/readerAssets")
+}
+android {
+  namespace "com.purereader.host"
+  sourceSets.main {
+    jniLibs.srcDir 'generated/jniLibs'
+    assets.setSrcDirs([layout.buildDirectory.dir("generated/readerAssets")])
+  }
+  defaultConfig { consumerProguardFiles 'consumer-rules.pro' }
+}
+tasks.named("preBuild").configure { dependsOn readerAssets }

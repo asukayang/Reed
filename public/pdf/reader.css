@@ -1,0 +1,10 @@
+html,body { margin:0;width:100%;height:100%;overflow:hidden;font-family:'Microsoft YaHei UI',sans-serif;background:#FAF9F6; }
+#viewport { position:absolute;inset:32px 0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin; }
+#page { position:relative;margin:0 auto;background:white;box-shadow:0 2px 16px #0002; }
+canvas { display:block; }
+.textLayer { z-index:1; }
+#page.panning .textLayer { pointer-events:none; }
+#password:not([hidden]) { position:absolute;inset:0;display:flex;gap:18px;align-items:center;justify-content:center;background:inherit;color:inherit;z-index:5; }
+#password label { display:flex;flex-direction:column;gap:12px; }
+#password input,#password button { padding:10px;border:1px solid #888;border-radius:6px;font:inherit; }
+.hiddenCanvasElement { position:absolute;width:0;height:0;visibility:hidden; }

@@ -1,0 +1,8 @@
+.reader-context-backdrop{position:fixed;inset:0;z-index:250}
+.reader-context-menu{position:fixed;box-sizing:border-box;min-width:154px;max-width:calc(100vw - 12px);max-height:calc(100vh - 12px);overflow:auto;padding:5px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);box-shadow:0 12px 34px #18161230;font:13px 'Microsoft YaHei UI','Segoe UI',sans-serif;outline:none}
+.reader-context-menu [role=group]+[role=group]{margin-top:4px;padding-top:4px;border-top:1px solid var(--border)}
+.reader-context-menu button[role]{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:32px;padding:6px 10px;border:0;border-radius:6px;background:transparent;color:var(--text);text-align:left;font:inherit;cursor:pointer}
+.reader-context-menu button[role]:is(:hover,:focus-visible){background:var(--surface);outline:none}
+.reader-context-menu button[role]:disabled{opacity:.4;cursor:default;background:transparent}
+.reader-context-menu button[aria-checked=true]{color:var(--accent)}
+.comic-reader .reader-context-menu{--card:#1e1e22;--surface:#2a2a30;--text:#e4e2dd;--border:#ffffff16;color-scheme:dark}

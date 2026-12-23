@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Pure Reader",
+  "version": "0.4.0",
+  "identifier": "com.purereader.desktop",
+  "build": { "frontendDist": "../dist" },
+  "app": {
+    "windows": [{ "label": "main", "title": "Pure Reader", "width": 1100, "height": 800, "minWidth": 640, "minHeight": 720, "dragDropEnabled": true }],
+    "security": {
+      "dangerousDisableAssetCspModification": ["style-src"],
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' blob: http://reader.localhost; img-src 'self' blob: data: http://reader.localhost; font-src 'self' blob: data: http://reader.localhost; frame-src 'self' blob: http://reader.localhost; connect-src 'self' ipc: http://ipc.localhost http://reader.localhost; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.png", "icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <style>
+    .bg { fill: #FAF9F6; stroke: rgba(31,30,28,0.1); }
+    .board { fill: #23211E; }
+    .page { fill: #FFFFFF; }
+    .ink { fill: #2C2A27; }
+    .ribbon { fill: #B85D3B; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1B1A18; stroke: rgba(255,255,255,0.12); }
+      .board { fill: #0D0C0B; }
+      .page { fill: #2A2825; }
+      .ink { fill: #E8E3D9; }
+      .ribbon { fill: #D47652; }
+    }
+  </style>
+  <rect class="bg" x="32" y="32" width="960" height="960" rx="224" stroke-width="8"/>
+  <rect class="board" x="148" y="232" width="728" height="560" rx="44"/>
+  <path class="page" d="M 184 264 L 474 264 Q 512 264 512 302 L 512 752 Q 486 734 452 734 L 184 734 Q 172 734 172 722 L 172 276 Q 172 264 184 264 Z"/>
+  <path class="page" d="M 840 264 L 550 264 Q 512 264 512 302 L 512 752 Q 538 734 572 734 L 840 734 Q 852 734 852 722 L 852 276 Q 852 264 840 264 Z"/>
+  <rect class="ink" x="232" y="352" width="160" height="28" rx="14" opacity="0.8"/>
+  <rect class="ink" x="232" y="428" width="210" height="18" rx="9" opacity="0.3"/>
+  <rect class="ink" x="232" y="484" width="190" height="18" rx="9" opacity="0.3"/>
+  <rect class="ink" x="572" y="336" width="218" height="156" rx="16" opacity="0.9"/>
+  <rect class="ribbon" x="572" y="514" width="218" height="134" rx="16" opacity="0.85"/>
+  <path class="ribbon" d="M 484 204 L 540 204 L 540 434 L 512 402 L 484 434 Z"/>
+</svg>

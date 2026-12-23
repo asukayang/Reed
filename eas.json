@@ -1,0 +1,43 @@
+{
+  "build": {
+    "base": { "node": "24.23.0" },
+    "development": {
+      "extends": "base",
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "extends": "base",
+      "distribution": "internal"
+    },
+    "simulator": {
+      "extends": "preview",
+      "ios": {
+        "simulator": true,
+        "resourceClass": "m-medium"
+      }
+    },
+    "device-unsigned": {
+      "extends": "preview",
+      "ios": {
+        "simulator": false,
+        "withoutCredentials": true,
+        "resourceClass": "m-medium",
+        "scheme": "PureReader",
+        "buildConfiguration": "Release",
+        "config": "ios-device-unsigned.yml",
+        "applicationArchivePath": "ios/build/pure-reader-unsigned.ipa"
+      }
+    },
+    "device-development": {
+      "extends": "device-unsigned",
+      "developmentClient": true,
+      "ios": {
+        "buildConfiguration": "Debug",
+        "config": "ios-device-development.yml",
+        "applicationArchivePath": "ios/build/pure-reader-development-unsigned.ipa"
+      }
+    },
+    "production": { "extends": "base" }
+  }
+}

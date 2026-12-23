@@ -1,0 +1,52 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+  repositories {
+    google()
+    mavenCentral()
+  }
+  dependencies {
+    classpath('com.android.tools.build:gradle')
+    classpath('com.facebook.react:react-native-gradle-plugin')
+    def kotlinVersion = findProperty('android.kotlinVersion')
+    classpath(kotlinVersion ? "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion" : 'org.jetbrains.kotlin:kotlin-gradle-plugin')
+  }
+}
+
+allprojects {
+  repositories {
+    google()
+    mavenCentral()
+    maven { url 'https://www.jitpack.io' }
+  }
+}
+
+if (File.separatorChar == '\\' as char) {
+  ext.set('expo.android.cmakeObjectPathMax', '248')
+}
+apply plugin: "expo-root-project"
+
+// On Windows Ninja expands absolute RN source paths under the object folder.
+// Have CMake shorten long object names before they reach the Win32 path limit.
+if (File.separatorChar == '\\' as char) {
+  subprojects { sub ->
+    if (sub.name in ['react-native-worklets', 'react-native-reanimated', 'app']) {
+      def pluginId = sub.name == 'app' ? 'com.android.application' : 'com.android.library'
+      sub.pluginManager.withPlugin(pluginId) {
+        // Leave room for CMake's 32-character hash and the longest basename.
+        def limit = sub.name == 'react-native-worklets' ? 210 : 248
+        sub.android.defaultConfig.externalNativeBuild.cmake.arguments "-DCMAKE_OBJECT_PATH_MAX=${limit}"
+        if (sub.name == 'app') {
+          def key = Integer.toHexString(rootDir.absolutePath.hashCode())
+          sub.android.externalNativeBuild.cmake.buildStagingDirectory =
+            new File(gradle.gradleUserHomeDir, "cxx/${key}")
+        } else {
+          def folder = sub.name == 'react-native-reanimated' ? 'ra' : sub.name
+          sub.android.externalNativeBuild.cmake.buildStagingDirectory = rootProject.file(".cxx/${folder}")
+        }
+      }
+    }
+  }
+}
+
+apply plugin: "com.facebook.react.rootproject"

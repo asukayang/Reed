@@ -1,0 +1,2 @@
+-keep class com.purereader.host.ReaderBridge { *; }
+-keep class com.purereader.host.ReaderBridge$Resource { *; }

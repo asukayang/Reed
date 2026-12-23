@@ -1,0 +1,11 @@
+{
+  "platforms": ["apple", "android"],
+  "android": {
+    "modules": ["com.purereader.host.PureReaderNativeModule"]
+  },
+  "apple": {
+    "modules": ["PureReaderNativeModule"],
+    "podspecPath": "PureReaderNative.podspec",
+    "swiftModuleName": "PureReaderNative"
+  }
+}

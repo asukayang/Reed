@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline' blob:; connect-src 'self' http://127.0.0.1:* http://localhost:* http://reader.localhost https://reader.localhost http://asset.localhost https://asset.localhost asset:; img-src 'self' blob: data: http://asset.localhost https://asset.localhost asset:; font-src 'self' blob: data:; frame-src blob:; object-src 'none'; base-uri 'none'">
+  <title>Pure Reader</title>
+  <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}foliate-view{display:block;width:100%;height:100%}</style>
+  <style>
+    html[data-cover]::view-transition-group(root) { animation: none; }
+    html[data-cover]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+    html[data-cover]::view-transition-new(root) {
+      mix-blend-mode: normal; box-shadow: 0 0 14px #0003;
+      animation: reader-cover 190ms ease-out both;
+    }
+    html[data-cover="back"]::view-transition-new(root) { animation-name: reader-cover-back; }
+    @keyframes reader-cover { from { transform: translateX(100%); } }
+    @keyframes reader-cover-back { from { transform: translateX(-100%); } }
+  </style>
+</head>
+<body><script type="module" src="./engine.js"></script></body>
+</html>

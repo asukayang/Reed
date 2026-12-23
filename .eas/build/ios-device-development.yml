@@ -1,0 +1,23 @@
+build:
+  name: Build unsigned iPhone development client
+  steps:
+    - eas/checkout
+    - run:
+        name: Build offline resources and device Rust core
+        command: node tools/mobile/package-resources.mjs && node tools/mobile/build-rust-ios.mjs --device-only
+    - eas/install_node_modules
+    - eas/prebuild
+    - run:
+        name: Install iOS pods
+        command: pod install --project-directory=ios
+    - run:
+        name: Compile Release to check bundled-resource regression
+        command: node tools/mobile/build-unsigned-device.mjs --scheme PureReader --configuration Release
+    - run:
+        name: Build Debug development client without signing
+        command: node tools/mobile/build-unsigned-device.mjs --scheme PureReader --configuration Debug
+    - eas/upload_artifact:
+        name: Upload unsigned development IPA
+        inputs:
+          type: application-archive
+          path: ios/build/pure-reader-development-unsigned.ipa
