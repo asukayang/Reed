@@ -503,6 +503,11 @@ export class Paginator extends HTMLElement {
             grid-column: 1 / -1;
             grid-row: 1 / -1;
         }
+        /* Native palette swaps repaint the outer paper without repaginating.
+           Let it show through instead of keeping the last chapter's sampled color. */
+        :host([native-paging]) #background {
+            background: transparent !important;
+        }
         #container {
             grid-column: 2 / 5;
             grid-row: 2;

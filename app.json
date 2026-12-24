@@ -20,7 +20,7 @@
     },
     "ios": {
       "bundleIdentifier": "com.purereader.mobile",
-      "buildNumber": "11",
+      "buildNumber": "12",
       "supportsTablet": false,
       "infoPlist": {
         "UIDesignRequiresCompatibility": false,
