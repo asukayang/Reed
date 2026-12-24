@@ -1,0 +1,1 @@
+{"name":"entry","version":"1.0.1","dependencies":{"libreed.so":"file:./src/main/cpp/types/libreed"}}
